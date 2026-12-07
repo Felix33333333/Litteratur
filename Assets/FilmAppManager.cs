@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
@@ -9,11 +9,12 @@ public class FilmAppManager : MonoBehaviour
     public TextMeshProUGUI filmListaText;
 
     private List<Film> allaFilmer = new List<Film>();
+    private string aktivKategori = "";
 
     void Start()
     {
         FyllFilmDatabas();
-        VisaPsykologiskThriller(); // Visar din kategori 1 direkt när appen startar
+        RensaVy();
     }
 
     void FyllFilmDatabas()
@@ -31,32 +32,51 @@ public class FilmAppManager : MonoBehaviour
         allaFilmer.Add(new SocialrealismDrama("The Perks of Being a Wallflower"));
     }
 
-    // Metod för din knapp 1
+    void RensaVy()
+    {
+        kategoriRubrikText.text = "";
+        filmListaText.text = "";
+        aktivKategori = "";
+    }
+
     public void VisaPsykologiskThriller()
     {
-        kategoriRubrikText.text = "Psykologiskt drama & thriller\n<size=60%><color=#AAAAAA>Mörker, psykologi och spänning</color></size>";
+        if (aktivKategori == "Thriller")
+        {
+            RensaVy();
+            return;
+        }
+
+        aktivKategori = "Thriller";
+        kategoriRubrikText.text = "<b>FAVORITFILMER: PSYKOLOGISKT DRAMA & THRILLER</b>\n<size=55%><color=#94A3B8>MÃ¶rker, psykologi och spÃ¤nning  â€¢  5 titlar</color></size>";
         filmListaText.text = "";
 
         foreach (Film f in allaFilmer)
         {
             if (f is PsykologiskThriller)
             {
-                filmListaText.text += "• " + f.HamtaPresentation() + "\n";
+                filmListaText.text += "<color=#E50914>â–Œ</color> <b>" + f.HamtaPresentation() + "</b>\n<size=40%> </size>\n";
             }
         }
     }
 
-    // Metod för din knapp 2
     public void VisaSocialrealism()
     {
-        kategoriRubrikText.text = "Socialrealism & mänskligt drama\n<size=60%><color=#AAAAAA>Människan, samhället och relationer</color></size>";
+        if (aktivKategori == "Socialrealism")
+        {
+            RensaVy();
+            return;
+        }
+
+        aktivKategori = "Socialrealism";
+        kategoriRubrikText.text = "<b>FAVORITFILMER: SOCIALREALISM & MÃ„NSKLIGT DRAMA</b>\n<size=55%><color=#94A3B8>MÃ¤nniskan, samhÃ¤llet och relationer  â€¢  3 titlar</color></size>";
         filmListaText.text = "";
 
         foreach (Film f in allaFilmer)
         {
             if (f is SocialrealismDrama)
             {
-                filmListaText.text += "• " + f.HamtaPresentation() + "\n";
+                filmListaText.text += "<color=#E50914>â–Œ</color> <b>" + f.HamtaPresentation() + "</b>\n<size=40%> </size>\n";
             }
         }
     }
